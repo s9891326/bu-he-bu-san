@@ -31,7 +31,7 @@ test('差一人也行只在四人以上生效', () => {
 });
 
 test('題庫格式正確、不重複', () => {
-  const all = PACKS.flatMap((p) => { assert.ok(p.questions.length >= 28, p.id + p.questions.length); return p.questions.map((q) => q.t); });
+  const all = PACKS.flatMap((p) => { assert.ok(p.questions.length >= 50, p.id + p.questions.length); return p.questions.map((q) => q.t); });
   assert.equal(new Set(all).size, all.length);
   assert.deepEqual(parseCustom('# 註解\n\n貓還狗 | 貓｜狗\n你好|只有一個\n你好'), [{ t: '貓還狗', o: ['貓', '狗'] }, { t: '你好' }]);
 });
