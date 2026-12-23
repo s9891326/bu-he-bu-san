@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>不合不散｜答案一致才能散會的派對遊戲</title>
+<meta name="description" content="全桌偷偷作答，答案一致才上一道菜。菜沒出完，誰都不准離席。2 到 12 人，免安裝、免註冊。">
+<meta name="theme-color" content="#D7263D">
+<meta property="og:title" content="不合不散">
+<meta property="og:description" content="全桌偷偷作答，答案一致才上一道菜。菜沒出完，誰都不准離席。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=WDXL+Lubrifont+TC&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/mqtt.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" id="brand"><img src="assets/favicon.svg" alt="" width="32" height="32"><span>不合不散</span></a>
+  <div class="topbar-room" id="topRoom"></div>
+  <div class="topbar-tools">
+    <button class="btn btn-quiet" id="btnRules" type="button">玩法</button>
+    <button class="btn btn-quiet" id="btnMute" type="button"></button>
+    <button class="btn btn-quiet" id="btnLeave" type="button" hidden>離席</button>
+  </div>
+</header>
+<div class="notice" id="notice" role="status" hidden></div>
+<main id="app"><noscript>這個遊戲需要開啟 JavaScript。</noscript></main>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<dialog class="sheet" id="rules" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle">怎麼玩</h2>
+  <ol class="rules-list">
+    <li>每個人看到同一題，各自偷偷作答，蓋上餐蓋。</li>
+    <li>全員蓋好就一起掀開。答案全部一樣，上一道菜。</li>
+    <li>菜出完才能散會。答案不合，就換一題繼續。</li>
+  </ol>
+  <p>答案只是寫法不同（像「珍奶」和「珍珠奶茶」），桌長可以改判。</p>
+  <form method="dialog"><button class="btn btn-main">知道了</button></form>
+</dialog>
+<dialog class="sheet" id="ask" aria-labelledby="askText">
+  <p id="askText"></p>
+  <form method="dialog" class="row"><button class="btn" value="no">取消</button><button class="btn btn-main" value="yes" id="askYes"></button></form>
+</dialog>
+</body>
+</html>
