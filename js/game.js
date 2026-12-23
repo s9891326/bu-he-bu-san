@@ -13,7 +13,8 @@ export const OFFLINE_MS = 14000;
 export const AVATARS = 12;
 
 const clean = (v, max) => [...String(v ?? '').replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ').replace(/\s+/g, ' ').trim()].slice(0, max).join('');
-const defaults = () => ({ target: 10, mode: 'total', tolerance: 'all', timer: 0, packs: PACKS.map((p) => p.id), useCustom: true });
+// LNG 題包要懂梗才好玩，預設不勾選，由桌長自行開啟。
+const defaults = () => ({ target: 10, mode: 'total', tolerance: 'all', timer: 0, packs: PACKS.map((p) => p.id).filter((id) => id !== 'lng'), useCustom: true });
 
 export class Game {
   constructor({ code, hostId, now = Date.now, random = Math.random, saved = null }) {
