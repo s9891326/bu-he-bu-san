@@ -35,6 +35,7 @@ function show(key, make) {
 function render() {
   const s = session;
   $('#btnLeave').hidden = !s;
+  $('#hallLink').hidden = !!s;
   patch($('#topRoom'), s?.view ? s.code : '', () => (s?.view ? h('span', {}, `桌號 ${s.code}`) : null));
   const warn = !s?.view ? '' : !s.status ? '網路斷了，正在重新連線…' : s.hostLost ? '桌長斷線了，等桌長回來就會繼續。' : '';
   $('#notice').hidden = !warn;
